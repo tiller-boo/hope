@@ -1,0 +1,98 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&display=swap');
+
+:root {
+  color-scheme: dark;
+
+  --color-midnight: #211b2b;
+  --color-obsidian: #111116;
+  --color-accent: #183b35;
+  --color-gold: #b28a45;
+  --color-ivory: #e8dfd0;
+  --color-muted: #aaa0a8;
+
+  --color-border: rgba(178, 138, 69, 0.25);
+
+  --font-heading: 'Cinzel', Georgia, serif;
+  --font-body: 'DM Sans', Arial, sans-serif;
+  --font-accent: 'IM Fell English', Georgia, serif;
+
+  --content-width: 1120px;
+  --page-gutter: 24px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      color-mix(in srgb, var(--color-accent) 36%, transparent),
+      transparent 58%
+    ),
+    var(--color-obsidian);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+  color: var(--color-ivory);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+a {
+  color: var(--color-gold);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+a:hover {
+  color: var(--color-ivory);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+img, svg {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ivory);
+}
+
+main {
+  min-height: 65vh;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --page-gutter: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

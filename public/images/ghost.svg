@@ -1,0 +1,46 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 240 260"
+     fill="none">
+
+  <!-- Floating ghost -->
+  <path
+    d="M120 20
+       C72 20 43 58 43 111
+       L43 204
+       C43 215 54 220 65 211
+       C76 202 82 207 91 216
+       C101 226 110 215 120 209
+       C130 215 139 226 149 216
+       C158 207 164 202 175 211
+       C186 220 197 215 197 204
+       L197 111
+       C197 58 168 20 120 20Z"
+    fill="#E8DFD0"
+    stroke="#B28A45"
+    stroke-width="4"
+    stroke-linejoin="round"/>
+
+  <!-- Eyes -->
+  <ellipse cx="91" cy="112" rx="9" ry="13" fill="#211B2B"/>
+  <ellipse cx="149" cy="112" rx="9" ry="13" fill="#211B2B"/>
+
+  <!-- Eye highlights -->
+  <circle cx="94" cy="107" r="3" fill="#FFFFFF"/>
+  <circle cx="152" cy="107" r="3" fill="#FFFFFF"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="72" cy="139" rx="12" ry="7"
+           fill="#C98286" opacity=".55"/>
+  <ellipse cx="168" cy="139" rx="12" ry="7"
+           fill="#C98286" opacity=".55"/>
+
+  <!-- Mischievous smile -->
+  <path
+    d="M106 137 Q120 153 134 137"
+    stroke="#211B2B"
+    stroke-width="4"
+    stroke-linecap="round"/>
+
+
+</svg>
