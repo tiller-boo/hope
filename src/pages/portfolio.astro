@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import clips from '../data/portfolio.json';
+
+const name = 'Hope Siler';
+const tagline = 'B2B SaaS copywriter and content strategist';
+const linkedin = 'https://www.linkedin.com/in/hope-siler/';
+const email = 'silerhope@gmail.com';
+---
+
+<BaseLayout
+  title={`${name} | Writing Portfolio`}
+  description="B2B SaaS copywriting and content strategy: campaigns, thought leadership, webinars, and long-form guides."
+>
+  <div class="portfolio-shell">
+    <header class="intro">
+      <h1>{name}</h1>
+      <p class="tagline">{tagline}</p>
+      <div class="bio">
+        <p>
+          I turn complex ideas into clear, compelling stories. Whether it's a campaign,
+          landing page, email, webinar, or thought leadership piece, my goal is to create
+          something people actually want to read.
+        </p>
+        <p>
+          Over eight years I've worked across SaaS, fintech, healthcare, retail, and emerging
+          technologies, translating technical concepts into human-centered storytelling.
+          When I'm not writing, I'm chasing adventure: glaciers in Iceland, white-water
+          rafting in Scotland, and races from the Monaco Grand Prix to IndyCar.
+        </p>
+      </div>
+      <p class="contact">
+        <a href={linkedin} rel="noopener">LinkedIn</a>
+        <a href={`mailto:${email}`}>{email}</a>
+      </p>
+    </header>
+
+    <ul class="clips">
+      {clips.map((clip) => (
+        <li class="clip">
+          <a class="clip-image" href={clip.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src={clip.image} alt="" loading="lazy" width="600" height="400" />
+          </a>
+          <div class="clip-body">
+            <p class="clip-meta">
+              {clip.publisher} &middot; {clip.type}
+              {clip.date && (
+                <> &middot; <time datetime={clip.date}>
+                  {new Date(clip.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' })}
+                </time></>
+              )}
+            </p>
+            <h2><a href={clip.url} target="_blank" rel="noopener">{clip.title}</a></h2>
+            <p class="clip-description">{clip.description}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .portfolio-shell {
+    width: min(100% - 2 * var(--page-gutter), 980px);
+    margin: 0 auto;
+    padding: 48px 0 88px;
+  }
+
+  .intro {
+    max-width: 680px;
+    margin-bottom: 56px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .intro h1 {
+    margin: 0 0 8px;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    line-height: 1.15;
+  }
+
+  .tagline {
+    margin: 0 0 24px;
+    color: var(--color-gold);
+    font-size: 1.05rem;
+  }
+
+  .bio p {
+    margin: 0 0 1rem;
+    color: var(--color-ivory);
+    line-height: 1.8;
+  }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 24px 0 0;
+    font-size: 0.95rem;
+  }
+
+  .contact a {
+    text-decoration: underline;
+    text-decoration-color: rgba(178, 138, 69, 0.5);
+    text-underline-offset: 3px;
+  }
+
+  .clips {
+    display: grid;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .clip {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .clip-image {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+  }
+
+  .clip-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .clip-meta {
+    margin: 0 0 8px;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+  }
+
+  .clip h2 {
+    margin: 0 0 10px;
+    font-size: 1.35rem;
+    line-height: 1.3;
+  }
+
+  .clip h2 a:hover {
+    color: var(--color-gold);
+  }
+
+  .clip-description {
+    margin: 0;
+    color: var(--color-ivory);
+    font-size: 0.97rem;
+    line-height: 1.75;
+  }
+
+  @media (max-width: 700px) {
+    .clip {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+</style>
