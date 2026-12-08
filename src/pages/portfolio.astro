@@ -38,9 +38,15 @@ const email = 'silerhope@gmail.com';
     <ul class="clips">
       {clips.map((clip) => (
         <li class="clip">
-          <a class="clip-image" href={clip.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-            <img src={clip.image} alt="" loading="lazy" width="600" height="400" />
-          </a>
+          {clip.url ? (
+            <a class="clip-image" href={clip.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src={clip.image} alt="" loading="lazy" width="600" height="400" />
+            </a>
+          ) : (
+            <div class="clip-image">
+              <img src={clip.image} alt="" loading="lazy" width="600" height="400" />
+            </div>
+          )}
           <div class="clip-body">
             <p class="clip-meta">
               {clip.publisher} &middot; {clip.type}
@@ -50,7 +56,11 @@ const email = 'silerhope@gmail.com';
                 </time></>
               )}
             </p>
-            <h2><a href={clip.url} target="_blank" rel="noopener">{clip.title}</a></h2>
+            {clip.url ? (
+              <h2><a href={clip.url} target="_blank" rel="noopener">{clip.title}</a></h2>
+            ) : (
+              <h2>{clip.title}</h2>
+            )}
             <p class="clip-description">{clip.description}</p>
           </div>
         </li>
