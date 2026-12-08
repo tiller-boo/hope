@@ -40,11 +40,11 @@ const email = 'silerhope@gmail.com';
         <li class="clip">
           {clip.url ? (
             <a class="clip-image" href={clip.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src={clip.image} alt="" loading="lazy" width="600" height="400" />
+              <img src={clip.image} alt="" loading="lazy" width={clip.width} height={clip.height} />
             </a>
           ) : (
             <div class="clip-image">
-              <img src={clip.image} alt="" loading="lazy" width="600" height="400" />
+              <img src={clip.image} alt="" loading="lazy" width={clip.width} height={clip.height} />
             </div>
           )}
           <div class="clip-body">
@@ -140,8 +140,7 @@ const email = 'silerhope@gmail.com';
   .clip-image img {
     display: block;
     width: 100%;
-    aspect-ratio: 3 / 2;
-    object-fit: cover;
+    height: auto;
   }
 
   .clip-meta {

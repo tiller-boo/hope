@@ -5,7 +5,9 @@
     "type": "Webinar",
     "description": "Join data and business leaders as they share how they're modernizing their analytics, integrating unstructured data, and leaving legacy BI tools behind.",
     "url": "https://go.thoughtspot.com/webinar-nightmare-on-bi-street.html",
-    "image": "/portfolio/01.jpg"
+    "image": "/portfolio/01.jpg",
+    "width": 1200,
+    "height": 628
   },
   {
     "title": "The Real World of BI Agents: Analytics for Every Industry",
@@ -13,7 +15,9 @@
     "type": "Event page",
     "description": "See how industry leaders in retail, healthcare, financial services, and tech turn insights into impact with agentic analytics. Reserve your spot for this exclusive live event - this is where BI agents get real.",
     "url": "https://www.thoughtspot.com/product-spotlight-series-the-real-world-of-bi-agents",
-    "image": "/portfolio/02.jpg"
+    "image": "/portfolio/02.jpg",
+    "width": 1200,
+    "height": 628
   },
   {
     "title": "Unstructured Data: How to Analyze the 90% You Can't Reach",
@@ -21,7 +25,9 @@
     "type": "White paper",
     "description": "Most enterprises analyze just 10% of their data. This white paper shows you how to govern and act on both structured data and unstructured data-the other 90%.",
     "url": "https://go.thoughtspot.com/whitepaper-unstructured-data.html",
-    "image": "/portfolio/03.jpg"
+    "image": "/portfolio/03.jpg",
+    "width": 1200,
+    "height": 628
   },
   {
     "title": "How Just Eat Delivers Fresh Insights with Embedded Analytics",
@@ -29,7 +35,9 @@
     "type": "Blog",
     "description": "Learn how Just Eat uses ThoughtSpot Embedded analytics to deliver real-time insights to partners, bringing AI-powered data directly into everyday workflows.",
     "url": "https://www.thoughtspot.com/blog/how-just-eat-delivers-with-embedded-analytics",
-    "image": "/portfolio/04.jpg"
+    "image": "/portfolio/04.jpg",
+    "width": 1200,
+    "height": 628
   },
   {
     "title": "How WEX Built AI-Powered Embedded Analytics in Just 90 Days",
@@ -37,7 +45,9 @@
     "type": "Blog",
     "description": "Learn how WEX launched AI-powered embedded analytics in just 90 days-driving customer adoption, cutting reporting backlogs, and delivering insights 30x faster.",
     "url": "https://www.thoughtspot.com/blog/how-wex-built-ai-powered-embedded-analytics-in-just-90-days",
-    "image": "/portfolio/05.jpg"
+    "image": "/portfolio/05.jpg",
+    "width": 1200,
+    "height": 628
   },
   {
     "title": "Don't Get Caught with Your Pants Down in the Cookieless Era",
@@ -45,28 +55,36 @@
     "type": "Blog",
     "description": "In support of Brand Mark Digital's cookieless marketing campaign, I wrote a series of blogs that aligned with each of our audience's pain points, determined by market research and direct feedback. This blog is focused on the need to proactively address all stakeholder concerns and not get caught off guard by a lack of data access as we head into the cookieless future of marketing. I wanted to strike a balance of cheeky and informative and position our founder as a thought leader with my work. This was one of our most popular blogs from that campaign as well!",
     "url": "https://brandmarkdigital.com/dont-get-caught-with-your-pants-down-in-the-cookieless-era/",
-    "image": "/portfolio/06.jpg"
+    "image": "/portfolio/06.jpg",
+    "width": 1200,
+    "height": 628
   },
   {
     "title": "The Pharma Marketer's Guide to CTV and OTT Advertising",
     "publisher": "Private client",
     "type": "Guide (PDF)",
     "description": "The goal of this piece was to paint a compelling picture for life science brand marketers about the opportunities presented to reach patients by connecting TV/streaming services. My client, a pharma industry platform for healthcare professionals, wanted to encourage marketers to reach out to the client to learn more about adding streaming to their marketing campaigns. This client preferred a very technical, pharma-specific tone, which was an enjoyable brand voice to learn. To help preserve client privacy, I've removed direct branding elements.",
-    "image": "/portfolio/07.jpg"
+    "image": "/portfolio/07.jpg",
+    "width": 5184,
+    "height": 3421
   },
   {
     "title": "Bringing Order to Chaos: Why Traditional Project Management Fails in Telecom",
     "publisher": "Private client",
     "type": "Blog (PDF)",
     "description": "This article was for a private telecom client who has since been acquired, so all direct branding has been removed from this blog article. This client loved a cheeky, entertaining tone to make telecom issues more bite-sized and fun to read for their audience. They wanted it to be clear that they're a disrupter in the telecom industry, and I thoroughly enjoyed crafting articles like this for their needs.",
-    "image": "/portfolio/08.jpg"
+    "image": "/portfolio/08.jpg",
+    "width": 3872,
+    "height": 2556
   },
   {
     "title": "5 Telecom Mistakes You're Probably Making (But We Can Help You Fix Them)",
     "publisher": "Private client",
     "type": "Blog (PDF)",
     "description": "This article was for the same private telecom client as the \"Bringing Order to Chaos\" article.",
-    "image": "/portfolio/09.jpg"
+    "image": "/portfolio/09.jpg",
+    "width": 3264,
+    "height": 2154
   },
   {
     "title": "Hybrid Powertrains in Motorsports: An Overview",
@@ -74,6 +92,8 @@
     "type": "Long-form article (PDF)",
     "date": "2024-07-15",
     "description": "As a motorsports enthusiast, I was searching for a guide to explore the current state of hybrid engines in various racing series right now, as well as what challenges and opportunities hybrid powertrains pose for racing teams and consumer car manufacturers. I'm very passionate about making technical jargon accessible, so when I couldn't find the article I wanted to read, I decided to write it. While this is definitely a long-form content piece, it can be easily condensed for an even simpler guide. I'm working on a shorter version of it now, so stay tuned!",
-    "image": "/portfolio/10.jpg"
+    "image": "/portfolio/10.jpg",
+    "width": 6000,
+    "height": 3960
   }
 ]
