@@ -12,7 +12,18 @@
     <nav aria-label="Main navigation">
       <a href="/#about">About</a>
       <a href="/portfolio">Portfolio</a>
-      <a href="https://tiller.boo/">Family</a>
+      <div class="family-dropdown">
+        <button type="button" class="family-toggle" aria-expanded="false">
+          Family
+          <svg class="family-caret" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true" focusable="false">
+            <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+        <div class="family-menu">
+          <a href="https://tiller.boo/">Tiller</a>
+          <a href="https://siler.boo/">Siler</a>
+        </div>
+      </div>
     </nav>
   </div>
 </header>
@@ -72,6 +83,82 @@
     color: var(--color-gold);
   }
 
+  .family-dropdown {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .family-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-muted);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .family-toggle:hover,
+  .family-toggle:focus-visible {
+    color: var(--color-gold);
+  }
+
+  .family-caret {
+    transition: transform 160ms ease;
+  }
+
+  .family-toggle[aria-expanded="true"] .family-caret {
+    transform: rotate(180deg);
+  }
+
+  .family-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    min-width: 132px;
+    padding: 6px 0;
+    background: var(--color-midnight);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      opacity 160ms ease,
+      transform 160ms ease,
+      visibility 0s linear 160ms;
+    z-index: 30;
+  }
+
+  .family-toggle[aria-expanded="true"] ~ .family-menu {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 160ms ease,
+      transform 160ms ease,
+      visibility 0s;
+  }
+
+  .family-menu a {
+    display: block;
+    padding: 8px 16px;
+    white-space: nowrap;
+  }
+
+  .family-menu a:hover,
+  .family-menu a:focus-visible {
+    color: var(--color-gold);
+    background: rgba(178, 138, 69, 0.12);
+  }
+
   @media (max-width: 480px) {
     .header-inner {
       min-height: 70px;
@@ -89,5 +176,35 @@
     nav a {
       font-size: 0.8rem;
     }
+
+    .family-toggle {
+      font-size: 0.8rem;
+    }
   }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.family-dropdown').forEach((dropdown) => {
+    const toggle = dropdown.querySelector<HTMLButtonElement>('.family-toggle');
+    if (!toggle) return;
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    dropdown.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      if (!dropdown.contains(event.target)) setOpen(false);
+    });
+  });
+</script>
