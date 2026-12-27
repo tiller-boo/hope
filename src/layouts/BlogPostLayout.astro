@@ -1,0 +1,187 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  frontmatter: {
+    title: string;
+    description: string;
+    date: Date | string;
+  };
+}
+
+const { frontmatter } = Astro.props;
+const { title, description, date } = frontmatter;
+
+const formattedDate = new Date(date).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="article-shell">
+    <a class="back-link" href="/blog/">← Back to the blog</a>
+
+    <article>
+      <header class="article-header">
+        <p class="article-date">{formattedDate}</p>
+        <h1>{title}</h1>
+      </header>
+
+      <div class="article-content">
+        <slot />
+      </div>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .article-shell {
+    width: min(100% - 2 * var(--page-gutter), 820px);
+    margin: 0 auto;
+    padding: 48px 0 88px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 36px;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  .back-link:hover {
+    color: var(--color-gold);
+  }
+
+  .article-header {
+    margin-bottom: 42px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .article-date {
+    margin: 0 0 12px;
+    color: var(--color-gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .article-header h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.2;
+  }
+
+  .article-content {
+    color: var(--color-ivory);
+    font-size: 1.025rem;
+    line-height: 1.85;
+  }
+
+  .article-content :global(h2) {
+    margin: 3rem 0 1rem;
+    font-size: 1.7rem;
+  }
+
+  .article-content :global(h3) {
+    margin: 2.5rem 0 0.8rem;
+    font-size: 1.35rem;
+  }
+
+  .article-content :global(h4) {
+    margin: 2rem 0 0.6rem;
+    font-size: 1.1rem;
+  }
+
+  .article-content :global(p) {
+    margin: 0 0 1.35rem;
+  }
+
+  .article-content :global(a) {
+    text-decoration: underline;
+    text-decoration-color: rgba(178, 138, 69, 0.5);
+    text-underline-offset: 3px;
+  }
+
+  .article-content :global(blockquote) {
+    margin: 1.5rem 0;
+    padding: 0.5rem 1.25rem;
+    border-left: 3px solid var(--color-gold);
+    color: var(--color-muted);
+    font-family: var(--font-accent);
+    font-size: 1.2rem;
+  }
+
+  .article-content :global(ul),
+  .article-content :global(ol) {
+    margin: 0 0 1.5rem;
+    padding-left: 1.5rem;
+  }
+
+  .article-content :global(li) {
+    margin-bottom: 0.45rem;
+  }
+
+  .article-content :global(table) {
+    display: block;
+    width: 100%;
+    margin: 1.5rem 0 2rem;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .article-content :global(th),
+  .article-content :global(td) {
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--color-border);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .article-content :global(th) {
+    background: rgba(178, 138, 69, 0.1);
+    color: var(--color-gold);
+    font-weight: 600;
+  }
+
+  .article-content :global(code) {
+    padding: 0.15rem 0.35rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.07);
+    font-size: 0.9em;
+  }
+
+  .article-content :global(pre) {
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.25);
+  }
+
+  .article-content :global(pre code) {
+    padding: 0;
+    background: transparent;
+  }
+
+  .article-content :global(hr) {
+    margin: 2.5rem 0;
+    border: 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (max-width: 600px) {
+    .article-shell {
+      padding-top: 32px;
+    }
+
+    .article-content {
+      font-size: 1rem;
+    }
+  }
+</style>
